@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Evolution | Simulador</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div id="game">
+
+    <!-- INTRO -->
+    <section id="intro" class="scene intro-scene">
+
+        <div class="intro-overlay"></div>
+
+        <div class="intro-content">
+
+            <div class="game-logo">
+                <span class="logo-mark">D</span>
+                <span>DIGITAL EVOLUTION</span>
+            </div>
+
+            <div class="intro-tag">SIMULACIÓN EMPRESARIAL</div>
+
+            <h1>
+                EL FUTURO<br>
+                <span>NO ESPERA.</span>
+            </h1>
+
+            <p>
+                La economía digital está transformando el mundo.
+                Tu empresa se está quedando atrás.
+                Tienes 90 días para cambiar su destino.
+            </p>
+
+            <button id="startGame" class="game-button">
+                INICIAR SIMULACIÓN <span>→</span>
+            </button>
+
+            <div class="intro-footer">
+                <span>2029</span>
+                <span>SIMULACIÓN INTERACTIVA</span>
+                <span>01 / 01</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- GAME -->
+    <section id="simulation" class="scene hidden">
+
+        <header class="game-header">
+
+            <div class="game-brand">
+                <span class="logo-mark small">D</span>
+                DIGITAL EVOLUTION
+            </div>
+
+            <div class="game-day">
+                <span id="dayLabel">DÍA 01</span>
+                <span class="day-line"></span>
+                <span>DE 90</span>
+            </div>
+
+            <button id="soundButton" class="icon-button">
+                ◉
+            </button>
+
+        </header>
+
+
+        <main class="game-world">
+
+            <!-- LEFT: STORY -->
+            <div class="story-area">
+
+                <div class="story-top">
+
+                    <div class="chapter">
+                        <span id="chapterNumber">CAPÍTULO 01</span>
+                        <span class="chapter-dot"></span>
+                        <span id="chapterType">CRISIS</span>
+                    </div>
+
+                    <div id="eventTag" class="event-tag">
+                        EVENTO
+                    </div>
+
+                </div>
+
+
+                <div class="story-image" id="storyImage">
+
+                    <div class="image-grid"></div>
+
+                    <div class="scene-symbol" id="sceneSymbol">
+                        ⚠
+                    </div>
+
+                    <div class="image-caption" id="imageCaption">
+                        NOVATECH RETAIL
+                    </div>
+
+                </div>
+
+
+                <div class="story-text">
+
+                    <div class="story-location" id="storyLocation">
+                        OFICINAS CENTRALES · CIUDAD DE MÉXICO
+                    </div>
+
+                    <h1 id="storyTitle">
+                        El inicio de la crisis
+                    </h1>
+
+                    <p id="storyDescription">
+                        La empresa enfrenta un momento crítico.
+                    </p>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+                <div class="message-box">
+
+                    <div class="message-header">
+
+                        <div class="message-avatar" id="messageAvatar">
+                            JD
+                        </div>
+
+                        <div class="message-person">
+
+                            <strong id="messageName">
+                                Javier Domínguez
+                            </strong>
+
+                            <span id="messageRole">
+                                Director financiero
+                            </span>
+
+                        </div>
+
+                        <span class="message-time">
+                            AHORA
+                        </span>
+
+                    </div>
+
+                    <p id="messageText"></p>
+
+                </div>
+
+
+                <!-- CHOICES -->
+                <div class="choices-area">
+
+                    <div class="choices-title">
+                        <span>DECISIÓN ESTRATÉGICA</span>
+                        <span id="choiceCounter">01 / 05</span>
+                    </div>
+
+                    <div id="choices"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT: GAME RESOURCES -->
+            <aside class="game-resources">
+
+                <div class="company-card">
+
+                    <div class="company-top">
+
+                        <div class="company-logo">
+                            N
+                        </div>
+
+                        <div>
+                            <span>EMPRESA</span>
+                            <h3>NovaTech</h3>
+                        </div>
+
+                    </div>
+
+                    <div class="company-status" id="companyCondition">
+                        <span class="condition-dot"></span>
+                        <span>EN CRISIS</span>
+                    </div>
+
+                </div>
+
+
+                <div class="resources-title">
+                    <span>TUS RECURSOS</span>
+                </div>
+
+
+                <div class="resource">
+
+                    <div class="resource-label">
+                        <span>💰 CAPITAL</span>
+                        <strong id="money">$500,000</strong>
+                    </div>
+
+                    <div class="resource-bar">
+                        <div id="moneyBar" class="bar money-bar"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="resource">
+
+                    <div class="resource-label">
+                        <span>📈 COMPETITIVIDAD</span>
+                        <strong id="competition">40</strong>
+                    </div>
+
+                    <div class="resource-bar">
+                        <div id="competitionBar" class="bar blue-bar"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="resource">
+
+                    <div class="resource-label">
+                        <span>⚙ PRODUCTIVIDAD</span>
+                        <strong id="productivity">50</strong>
+                    </div>
+
+                    <div class="resource-bar">
+                        <div id="productivityBar" class="bar yellow-bar"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="resource">
+
+                    <div class="resource-label">
+                        <span>♡ CLIENTES</span>
+                        <strong id="customers">55</strong>
+                    </div>
+
+                    <div class="resource-bar">
+                        <div id="customersBar" class="bar pink-bar"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="resource">
+
+                    <div class="resource-label">
+                        <span>👥 PERSONAL</span>
+                        <strong id="employees">80</strong>
+                    </div>
+
+                    <div class="resource-bar">
+                        <div id="employeesBar" class="bar purple-bar"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="time-card">
+
+                    <div class="time-icon">⌛</div>
+
+                    <div>
+                        <span>TIEMPO RESTANTE</span>
+                        <strong id="timeRemaining">90 DÍAS</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="objectives">
+
+                    <div class="objectives-title">
+                        <span>OBJETIVO</span>
+                    </div>
+
+                    <div class="objective-item">
+                        <span class="objective-check">○</span>
+                        <span>Modernizar la empresa</span>
+                    </div>
+
+                    <div class="objective-item">
+                        <span class="objective-check">○</span>
+                        <span>Aumentar la competitividad</span>
+                    </div>
+
+                    <div class="objective-item">
+                        <span class="objective-check">○</span>
+                        <span>Mantener estabilidad laboral</span>
+                    </div>
+
+                </div>
+
+
+                <div class="journal">
+
+                    <span>REGISTRO DE DECISIONES</span>
+
+                    <div id="journalList">
+                        <div class="journal-empty">
+                            Tus decisiones aparecerán aquí.
+                        </div>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </main>
+
+
+        <!-- BOTTOM -->
+        <footer class="game-footer">
+
+            <span>NOVATECH RETAIL // SISTEMA DE GESTIÓN</span>
+
+            <span id="footerMessage">
+                ESPERANDO DECISIÓN DEL CEO...
+            </span>
+
+            <span>2029</span>
+
+        </footer>
+
+    </section>
+
+
+    <!-- EVENT POPUP -->
+    <div id="eventModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <div class="modal-icon" id="modalIcon">✓</div>
+
+            <span class="modal-kicker">CONSECUENCIAS</span>
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalDescription"></p>
+
+            <div id="modalEffects" class="modal-effects"></div>
+
+            <button id="continueButton" class="game-button">
+                CONTINUAR <span>→</span>
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ENDING -->
+    <section id="ending" class="scene ending-scene hidden">
+
+        <div class="ending-background"></div>
+
+        <div class="ending-content">
+
+            <span class="ending-kicker">
+                SIMULACIÓN FINALIZADA
+            </span>
+
+            <div id="endingIcon" class="ending-icon">
+                🏆
+            </div>
+
+            <h1 id="endingTitle"></h1>
+
+            <p id="endingDescription"></p>
+
+            <div class="ending-stats" id="endingStats"></div>
+
+            <div class="ending-report">
+
+                <div>
+                    <h3>IMPACTO ECONÓMICO</h3>
+                    <p id="economicReport"></p>
+                </div>
+
+                <div>
+                    <h3>IMPACTO TECNOLÓGICO</h3>
+                    <p id="technologyReport"></p>
+                </div>
+
+                <div>
+                    <h3>IMPACTO ORGANIZACIONAL</h3>
+                    <p id="humanReport"></p>
+                </div>
+
+            </div>
+
+            <button id="restartGame" class="game-button">
+                VOLVER A JUGAR <span>↻</span>
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
